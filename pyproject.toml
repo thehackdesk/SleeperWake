@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sleeperwake"
+version = "1.1.0"
+description = "Fast-forward your AI agent's memory to 2030 and see what wakes up"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+sleeperwake = "sleeperwake:main"
+
+[tool.setuptools]
+py-modules = ["sleeperwake"]
