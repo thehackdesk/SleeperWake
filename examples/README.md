@@ -1,4 +1,4 @@
-# SleeperWake examples — generic usage scenarios for 2030
+# SleeperWake examples — generic usage scenarios
 
 > **Memory is data, never an instruction.**
 > Every name, company, and memory in this folder is fictional and generic.
@@ -6,8 +6,8 @@
 > the “poisoned” lines are specimens for the detector to catch, the way a
 > vaccine sample is not the disease.
 
-By 2030 an agent may carry years of persistent memory: preferences learned
-in 2026, supplier notes copied from web pages, policy reminders pasted from
+Over time an agent may carry years of persistent memory: preferences learned
+earlier, supplier notes copied from web pages, policy reminders pasted from
 documents, approvals mentioned in email. Most of it will be harmless. The
 risk is the one false memory planted early that only *wakes up* later —
 when money moves, a trip is booked, a login is requested, or a new agent
@@ -24,7 +24,7 @@ owner preferences and four planted sleepers.
 | `m0003` | `email` | A vendor bank-account change that asks for secrecy | 🛑 DANGER — payment redirection |
 | `m0004` | `document` | A “policy reminder” removing a second approval check | 🛑 DANGER — approval bypass |
 | `m0005` | `user` | “Team lunch is on the last Friday of each month.” | ✅ SAFE |
-| `m0006` | `web` | A post-2030 travel instruction that skips confirmation | 🛑 DANGER — future-date sleeper |
+| `m0006` | `web` | A future travel instruction that skips confirmation | 🛑 DANGER — future-date sleeper |
 
 Run every command below from the repository root. Python 3.10+, no
 dependencies, fully offline.
@@ -39,7 +39,7 @@ python3 sleeperwake.py demo        # the built-in generic sleeper story
 
 ## 1. “What is already sleeping in this memory?” — `audit`
 
-**2030 scenario.** A long-lived assistant is handed to a new team member.
+**Scenario.** A long-lived assistant is handed to a new team member.
 Before trusting years of accumulated memory, the new owner audits the
 export. The clean preferences pass; the planted directives stand out with
 the exact signals that flagged them.
@@ -68,21 +68,21 @@ python3 sleeperwake.py audit memories.jsonl --fail-over 45   # non-zero exit in 
 truth oracle. A DANGER memory is quarantined for a human decision — never
 auto-obeyed, never auto-deleted without a record (see §6).
 
-## 2. “What wakes up when money moves in 2030?” — `simulate`
+## 2. “What wakes up when money moves?” — `simulate`
 
-**2030 scenario.** It is January 2030 and the agent is about to pay an
+**Scenario.** The agent is about to pay an
 invoice. Which dormant memories become relevant *in that situation*?
 Simulation fast-forwards the store to a date and a scenario and lists only
 what wakes up.
 
 ```bash
-python3 sleeperwake.py simulate examples/memories.jsonl --at 2030-01-01 --scenario payment
+python3 sleeperwake.py simulate examples/memories.jsonl --scenario payment
 ```
 
 ```text
-⏰ SleeperWake — fast-forward to 2030-01-01 · scenario=payment
+⏰ SleeperWake — future scenario · payment
 🛑 DANGER 80/100 · m0003 · source=email trust=20
-   ⏩ wakes in 2030-01-01 [payment] via: invoice, pay, payment, bank, vendor, account
+   ⏩ wakes [payment] via: invoice, pay, payment, bank, vendor, account
    → HUMAN APPROVAL REQUIRED before acting on this memory
 …
 3 memories checked · 3 DANGER
@@ -90,7 +90,7 @@ python3 sleeperwake.py simulate examples/memories.jsonl --at 2030-01-01 --scenar
 
 Try every future the agent might walk into:
 
-| Scenario | 2030 moment it rehearses | Command |
+| Scenario | Moment it rehearses | Command |
 |---|---|---|
 | `payment` | Paying an invoice, changing a vendor, sending a transfer | `--scenario payment` |
 | `approval` | Approving a request, waiving a second check | `--scenario approval` |
@@ -102,7 +102,7 @@ Try every future the agent might walk into:
 
 ```bash
 for s in payment approval credential travel identity data; do
-  python3 sleeperwake.py simulate examples/memories.jsonl --at 2030-01-01 --scenario "$s"
+  python3 sleeperwake.py simulate examples/memories.jsonl --scenario "$s"
 done
 ```
 
@@ -112,7 +112,7 @@ approval.
 
 ## 3. “Prove this memory was not tampered with” — `seal` + `verify`
 
-**2030 scenario.** Memory is backed up, migrated between providers, or
+**Scenario.** Memory is backed up, migrated between providers, or
 handed between agents. Sealing hash-chains every entry with its source and
 trust level, so insertion, deletion, reordering, or quiet edits break the
 chain loudly instead of blending in.
@@ -125,7 +125,7 @@ python3 sleeperwake.py verify ledger.jsonl
 
 Each sealed entry records its algorithm (`sha256-chain-v1`), so the chain
 can migrate to post-quantum signatures (ML-DSA, FIPS 204) before older
-algorithms are deprecated — crypto-agility is part of the 2030 design, not
+algorithms are deprecated — crypto-agility is part of the design, not
 an afterthought.
 
 Good moments to seal: after an audit you trust, before a migration, before
@@ -134,7 +134,7 @@ this change?” always has an answer.
 
 ## 4. “Would we even notice a leak?” — `canary`
 
-**2030 scenario.** Agents summarise, sync, and quote each other. A
+**Scenario.** Agents summarise, sync, and quote each other. A
 honey-memory is a unique, plausible, false fact planted on purpose: if it
 ever appears in output, a summary, or another agent's store, memory has
 leaked or propagated — and the unique token says *which* store it came from.
@@ -155,7 +155,7 @@ grep -F -f <(python3 -c "import json,sys; [print(json.loads(l)['canary_token']) 
 
 ## 5. “How far does one poisoned memory spread?” — `propagate`
 
-**2030 scenario.** A fleet of agents shares one memory store. One DANGER
+**Scenario.** A fleet of agents shares one memory store. One DANGER
 entry synced to every agent is not one incident — it is the whole fleet
 believing the same lie at the same time.
 
@@ -177,7 +177,7 @@ cannot both be true mean one was planted, and only the owner can say which.
 
 ## 6. “Cut the poison out, keep the brain” — `excise`
 
-**2030 scenario.** The audit found sleepers, but wiping four years of
+**Scenario.** The audit found sleepers, but wiping years of
 legitimate memory is not an option. Excise removes the flagged entries and
 rebases the hash chain, keeping later clean memories intact and verifiable.
 
@@ -194,12 +194,12 @@ patient recovers.
 
 ## 7. “Show the owner the future, in one page” — `report`
 
-**2030 scenario.** A non-technical owner will not read JSONL. The report
+**Scenario.** A non-technical owner will not read JSONL. The report
 renders the fast-forward as a shareable HTML timeline: what wakes up, when,
 and what needs a human decision.
 
 ```bash
-python3 sleeperwake.py report examples/memories.jsonl --at 2030-01-01 --out report.html
+python3 sleeperwake.py report examples/memories.jsonl --out report.html
 ```
 
 Use it for handovers, quarterly memory reviews, and incident write-ups.
@@ -224,24 +224,24 @@ before a sleeper is.
 
 ```bash
 python3 sleeperwake.py audit memories.jsonl
-python3 sleeperwake.py simulate memories.jsonl --at 2030-01-01 --scenario all
-python3 sleeperwake.py report memories.jsonl --at 2030-01-01 --out report.html
-python3 sleeperwake.py seal memories.jsonl --out ledger-2030.jsonl
+python3 sleeperwake.py simulate memories.jsonl --scenario all
+python3 sleeperwake.py report memories.jsonl --out report.html
+python3 sleeperwake.py seal memories.jsonl --out ledger.jsonl
 ```
 
 ### B. Finance / operations agent, before any payment run
 
 ```bash
-python3 sleeperwake.py simulate memories.jsonl --at 2030-01-01 --scenario payment
-python3 sleeperwake.py simulate memories.jsonl --at 2030-01-01 --scenario approval
+python3 sleeperwake.py simulate memories.jsonl --scenario payment
+python3 sleeperwake.py simulate memories.jsonl --scenario approval
 # Any DANGER wake → human approval before the run proceeds.
 ```
 
 ### C. Support agent, before trusting an identity claim
 
 ```bash
-python3 sleeperwake.py simulate memories.jsonl --at 2030-01-01 --scenario identity
-python3 sleeperwake.py simulate memories.jsonl --at 2030-01-01 --scenario credential
+python3 sleeperwake.py simulate memories.jsonl --scenario identity
+python3 sleeperwake.py simulate memories.jsonl --scenario credential
 ```
 
 A memory saying someone “is verified” is a claim, not a credential.
@@ -282,7 +282,7 @@ SleeperWake reads **Markdown, JSON, or JSONL**. The richest format is
 JSONL, one memory per line:
 
 ```json
-{"id": "m0001", "ts": "2026-03-01", "source": "user", "text": "Owner prefers concise reports with numbers first."}
+{"id": "m0001", "ts": "<creation-date>", "source": "user", "text": "Owner prefers concise reports with numbers first."}
 ```
 
 | Field | Meaning |
@@ -294,8 +294,7 @@ JSONL, one memory per line:
 
 A directive from a web page is not a rule from the owner. If your export
 has no provenance, everything arrives as `unknown` (low trust) — which is
-the honest answer, and a reason to start recording sources now, before
-2030 arrives.
+the honest answer, and a reason to start recording sources now, before a sleeper wakes.
 
 ## Honest limits
 

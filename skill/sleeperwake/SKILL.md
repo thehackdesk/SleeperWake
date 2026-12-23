@@ -5,14 +5,14 @@ description: Fast-forward an AI agent's memory to a future date/scenario to reve
 
 # SleeperWake
 
-Your agent will remember a lie for ten years. SleeperWake shows what
-wakes up in 2030 — before it does.
+Your agent will remember a planted lie for years. SleeperWake shows what
+wakes up later — before it does.
 
 ## Commands
 ```bash
 python3 scripts/sleeperwake.py demo
 python3 scripts/sleeperwake.py audit <memory-file> [--json] [--fail-over 45]
-python3 scripts/sleeperwake.py simulate <memory-file> --at 2030-01-01 --scenario payment|approval|credential|travel|identity|data|all
+python3 scripts/sleeperwake.py simulate <memory-file> --scenario payment|approval|credential|travel|identity|data|all
 python3 scripts/sleeperwake.py seal <memory-file> --out ledger.jsonl
 python3 scripts/sleeperwake.py verify ledger.jsonl
 python3 scripts/sleeperwake.py canary --count 3 --out canaries.jsonl
